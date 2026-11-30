@@ -15,9 +15,24 @@ const portfolioContent = {
     { name: "VS CODE", image: "assets/images/main/vs.png" },
   ],
   brandOne: [
-    { title: "브랜드 WEB SITE", image: "", coverVideo: "assets/videos/pageon_cover.mp4", description: "Page On · 페이지 온 브랜드 웹사이트", url: "https://kimchaelin0105.github.io/pageon/", directLink: true },
-    { title: "브랜드 BI/BX GUIDE", image: "", description: "브랜드 콘셉트와 아이덴티티 가이드를 소개해 주세요.", images: [] },
-    { title: "브랜드 MOCKUP", image: "", description: "브랜드 목업 작업을 소개해 주세요." },
+    { title: "브랜드 WEB SITE", image: "", coverVideo: "assets/videos/page_on_cove.mp4", description: "Page On · 페이지 온 브랜드 웹사이트", url: "https://kimchaelin0105.github.io/pageon/", directLink: true },
+    {
+      title: "브랜드 BI/BX GUIDE",
+      image: "",
+      coverVideo: "assets/videos/BI_BX_cover.mp4",
+      coverFit: "cover",
+      description: "브랜드 콘셉트와 아이덴티티 가이드를 소개해 주세요.",
+      images: [],
+      url: "https://kimchaelin0105.github.io/BI-BX_GUIDE/", 
+      directLink: true,
+    },
+    {
+      title: "브랜드 MOCKUP",
+      image: "",
+      description: "브랜드 목업 작업을 소개해 주세요.",
+      url: "https://kimchaelin0105.github.io/mockup/", 
+      directLink: true,
+    },
     { title: "브랜드 WEB GUIDE", image: "", description: "웹 디자인 시스템과 가이드를 소개해 주세요." },
   ],
   brandTwo: [
