@@ -2266,6 +2266,7 @@ dialog:has(.reel-popup-frame) { width: min(560px, 94vw); }
     padding: 14px 20px 22px;
 }
 .reel-popup-frame {
+    position: relative;
     width: min(420px, 82vw);
     height: min(72dvh, 746px);
     aspect-ratio: 9 / 16;
@@ -3083,6 +3084,12 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
 
 /* Replace the cursor trail with a brief, restrained pencil tilt. */
 .cursor-trail { display: none !important; }
+
+/* Use the native cursor over browser-owned video controls. */
+@media (pointer: fine) {
+    body.has-custom-cursor dialog video { cursor: auto !important; }
+    .custom-cursor.is-native-cursor { opacity: 0 !important; }
+}
 @media (pointer: fine) {
     .custom-cursor,
     .custom-cursor.is-visible,
