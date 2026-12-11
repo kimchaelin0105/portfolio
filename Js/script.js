@@ -521,8 +521,10 @@ if (customCursor && customCursorImage && matchMedia("(pointer: fine)").matches) 
     customCursor.classList.add("is-visible");
     const target = event.target instanceof Element ? event.target : null;
     const interactive = target?.closest(interactiveSelector);
+    const nativeCursor = target?.closest("dialog video");
     customCursorImage.src = interactive ? hoverCursor : baseCursor;
     customCursor.classList.toggle("is-hover", Boolean(interactive));
+    customCursor.classList.toggle("is-native-cursor", Boolean(nativeCursor));
     customCursor.classList.toggle("is-text", Boolean(target?.closest("input, textarea, [contenteditable='true']")));
     if (canShowTrail) {
       const point = { x: event.clientX, y: event.clientY };
