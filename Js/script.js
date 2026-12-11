@@ -39,6 +39,8 @@ function openWork(work, trigger, isReel = false) {
   if (work.video) {
     const video = element("video");
     video.controls = true;
+    video.muted = true;
+    video.defaultMuted = true;
     video.playsInline = true;
     video.preload = "metadata";
     video.src = work.video;
