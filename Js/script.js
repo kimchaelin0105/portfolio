@@ -387,74 +387,50 @@ reelRail.addEventListener("pointerout", (event) => {
 document.querySelectorAll(".branding .rail-wrap").forEach((viewport, index) => {
   viewport.tabIndex = 0;
   viewport.setAttribute("role", "region");
-  viewport.setAttribute("aria-label", `브랜딩 ${index + 1} 작업물 가로 스크롤`);
+  viewport.setAttribute("aria-label", `브랜딩 ${index + 1} 작업물 가로 슬라이드`);
+  viewport.classList.add("is-draggable");
+  let drag = null;
+  let suppressClickUntil = 0;
 
-  // Anchor the scrollbar to the branding section so it sits at the color boundary.
-  const section = viewport.closest(".branding");
-
-  const scrollbar = document.createElement("div");
-  scrollbar.className = "branding-scrollbar";
-  scrollbar.style.setProperty("--rail-track-color", index === 0 ? "#d3e7cb" : "#e3c9f5");
-  scrollbar.style.setProperty("--rail-thumb-color", index === 0 ? "#a9cc9d" : "#c39ce5");
-  scrollbar.style.setProperty("--rail-thumb-hover-color", index === 0 ? "#8eb77f" : "#ad7cdb");
-  scrollbar.setAttribute("role", "scrollbar");
-  scrollbar.setAttribute("aria-label", `브랜딩 ${index + 1} 작업물 가로 스크롤바`);
-  scrollbar.setAttribute("aria-controls", viewport.firstElementChild?.id || "");
-  scrollbar.setAttribute("aria-orientation", "horizontal");
-  const thumb = document.createElement("div");
-  thumb.className = "branding-scrollbar-thumb";
-  scrollbar.append(thumb);
-  section.append(scrollbar);
-
-  const updateScrollbar = () => {
-    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-    const width = scrollbar.clientWidth;
-    if (maxScroll <= 0 || width <= 0) {
-      scrollbar.hidden = true;
-      return;
+  viewport.addEventListener("dragstart", event => event.preventDefault());
+  viewport.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, active: false };
+  });
+  viewport.addEventListener("pointermove", event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.active && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) {
+      drag.active = true;
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add("is-dragging");
     }
-    scrollbar.hidden = false;
-    // Keep the thumb visibly movable even when only a small amount overflows.
-    const thumbWidth = Math.max(48, Math.min(width * 0.72, width * viewport.clientWidth / viewport.scrollWidth));
-    const travel = width - thumbWidth;
-    const position = travel * viewport.scrollLeft / maxScroll;
-    thumb.style.width = `${thumbWidth}px`;
-    thumb.style.left = `${position}px`;
-    scrollbar.setAttribute("aria-valuemin", "0");
-    scrollbar.setAttribute("aria-valuemax", String(Math.round(maxScroll)));
-    scrollbar.setAttribute("aria-valuenow", String(Math.round(viewport.scrollLeft)));
-  };
-  viewport.addEventListener("scroll", updateScrollbar, { passive: true });
-  const resizeObserver = new ResizeObserver(updateScrollbar);
-  resizeObserver.observe(viewport);
-  if (viewport.firstElementChild) resizeObserver.observe(viewport.firstElementChild);
-  requestAnimationFrame(updateScrollbar);
-
-  let dragStartX = 0;
-  let dragStartScroll = 0;
-  thumb.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch" || event.button !== 0) return;
+    if (!drag.active) return;
     event.preventDefault();
-    dragStartX = event.clientX;
-    dragStartScroll = viewport.scrollLeft;
-    thumb.classList.add("is-dragging");
-    thumb.setPointerCapture(event.pointerId);
+    viewport.scrollLeft = drag.left - dx;
   });
-  thumb.addEventListener("pointermove", (event) => {
-    if (!thumb.hasPointerCapture(event.pointerId)) return;
-    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-    const travel = scrollbar.clientWidth - thumb.offsetWidth;
-    if (travel > 0) {
-      viewport.scrollLeft = dragStartScroll + (event.clientX - dragStartX) * maxScroll / travel;
-      thumb.style.left = `${Math.max(0, Math.min(travel, (dragStartScroll + (event.clientX - dragStartX) * maxScroll / travel) / maxScroll * travel))}px`;
+  const finishDrag = event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (drag.active) suppressClickUntil = performance.now() + 350;
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    drag = null;
+    viewport.classList.remove("is-dragging");
+  };
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
+  viewport.addEventListener("click", event => {
+    if (performance.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  viewport.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      viewport.scrollBy({ left: event.key === "ArrowRight" ? 320 : -320, behavior: "smooth" });
     }
   });
-  const finishThumbDrag = (event) => {
-    if (thumb.hasPointerCapture(event.pointerId)) thumb.releasePointerCapture(event.pointerId);
-    thumb.classList.remove("is-dragging");
-  };
-  thumb.addEventListener("pointerup", finishThumbDrag);
-  thumb.addEventListener("pointercancel", finishThumbDrag);
 });
 let previousScrollTime;
 function animateRails(now) {
