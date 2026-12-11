@@ -4,19 +4,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f9f2ff">
+  <meta name="theme-color" content="#f7faff">
   <meta name="description" content="끊임없이 배우고 성장해 나가는 디자이너의 포트폴리오입니다.">
   <title>PORTFOLIO</title>
  
+<link rel="icon" type="image/png" sizes="36x36" href="./assets/images/main/favicon.png">
+
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="Js/content.js" defer></script>
-  <script src="Js/script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=drag-rails-custom-pencil-cursor-20261211">
+  <script src="Js/content.js?v=kakao-visual-card-20261211" defer></script>
+  <script src="Js/script.js?v=mobile-menu-contact-states-20261210" defer></script>
 </head>
 
 <body>
   <a class="skip-link" href="#about">본문 바로가기</a>
   <header class="site-header">
+    <a class="header-brand" href="#home">KIMCHAELIN</a>
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-controls="navigation"
       aria-expanded="false"><span></span><span></span></button>
     <nav id="navigation" aria-label="메인 메뉴">
@@ -29,7 +32,7 @@
     <section class="hero" id="home" aria-label="파스텔 구름과 계단 속 디자이너의 포트폴리오">
       <h1 class="sr-only">끊임없이 배우고 성장해 나가는 디자이너의 포트폴리오</h1>
       <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-        poster="assets/images/main/main_banner.png" width="1920" height="1000" aria-hidden="true">
+        width="1920" height="1000" aria-hidden="true">
         <source src="assets/videos/main_banner.mp4" type="video/mp4">
       </video>
     </section>
@@ -37,13 +40,16 @@
     <section class="about section-anchor" id="about" aria-labelledby="about-heading">
       <div class="about-shape" aria-hidden="true"></div>
       <div class="about-inner">
-        <div class="profile"><img src="assets/videos/my_character.gif" alt="안경과 흰 후드티를 착용하고 손을 흔드는 디자이너 캐릭터" width="543"
-            height="724"></div>
+        <figure class="profile about-polaroid">
+          <img src="assets/images/main/Me.png" alt="김채린 프로필 사진">
+          <img class="polaroid-smile" src="assets/images/main/smile.png" alt="">
+          <figcaption>KIMCHAELIN</figcaption>
+        </figure>
         <div class="about-copy">
           <p class="eyebrow">ABOUT ME</p>
           <h2 id="about-heading">끊임없이 배우고<br><em>성장</em>해나가는 디자이너</h2>
           <p class="hello">안녕하세요!</p>
-          <p>새로운 것을 <em>배우고</em> 직접 구현하는 과정을<br>통해 아이디어를 시각적으로 <em>표현</em> 합니다!</p>
+          <p>새로운 것을 <em>배우고</em> 직접 <em>구현</em>하는 과정을<br>통해 아이디어를 시각적으로 <em>표현</em> 합니다!</p>
         </div>
         <div class="skills">
           <h3>MY SKILLS</h3>
@@ -74,7 +80,7 @@
       <div class="artwork-intro">
         <h2 id="artwork-heading">VISUAL CONTENT</h2>
         <h3>POSTER / CARD NEWS / DETAILS PAGE</h3>
-        <p>포스터, 카드 뉴스, 상세 페이지를 <em>팝업</em>을 통해 자세히 확인하실 수 있습니다.</p>
+        <p> 카드 뉴스, 상세 페이지, 카카오 비즈니스 배너, 포스터를 <em>팝업</em>을 통해 자세히 확인하실 수 있습니다.</p>
       </div>
       <div class="visual-rail" id="visual-list" role="group" aria-label="비주얼 콘텐츠 작업물"></div>
     </section>
@@ -87,18 +93,34 @@
     </section>
 
     <section class="contact section-anchor" id="contact" aria-labelledby="contact-heading">
+      <span class="contact-yellow-ellipse" aria-hidden="true"></span>
       <div class="contact-copy">
-        <p>READY TO CREATE!</p>
-        <h2 id="contact-heading">새로운 가능성,<br>함께 시작해 보실까요?</h2><button class="contact-button" id="contact-open"
-          type="button">CONTACT <span aria-hidden="true">↗</span></button>
+        <p class="contact-eyebrow">READY TO CREATE!</p>
+        <div class="contact-message">
+          <p>작은 호기심에서 시작된 아이디어를<br>다양한 시도와 경험을 통해<br><span>디자인으로 확장해 나갑니다.</span></p>
+          <p>익숙한 것에 머무르지 않고<br>새로운 가능성에 도전하며,<br>저만의 시선과 감각을<br>꾸준히 발전시켜 나가겠습니다.</p>
+        </div>
+        <h2 id="contact-heading">새로운 가능성, 함께 만들어가요.</h2>
+        <button class="contact-button" id="contact-open" type="button">CONTACT <svg class="contact-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5 16.5 3.5M6 3.5h10.5V14" /></svg></button>
       </div>
       <div class="contact-art">
-        <p>THANK YOU FOR WATCHING !</p>
-        <img class="contact-cat" src="assets/videos/cat-timed.gif" alt="캐릭터 옆에 앉은 검은 고양이" loading="lazy" width="543" height="724">
+        <img class="contact-thanks" src="assets/images/main/contact_thanks.svg" alt="THANK YOU FOR WATCHING!" loading="lazy" width="420" height="300">
+        <span class="contact-ground-shadow character-shadow" aria-hidden="true"></span>
+        <span class="contact-ground-shadow cat-shadow" aria-hidden="true"></span>
+        <span class="contact-ground-shadow book-shadow" aria-hidden="true"></span>
+        <img class="contact-character" src="assets/videos/my_character_2-still.png" data-still="assets/videos/my_character_2-still.png" data-gif="assets/videos/my_character_2.gif" data-duration="2240" alt="" loading="lazy" width="443" height="443">
+        <img class="contact-cat" src="assets/videos/cat-still.png" data-still="assets/videos/cat-still.png" data-gif="assets/videos/cat.gif" data-duration="2400" alt="" loading="lazy" width="878" height="876">
+        <img class="contact-books" src="assets/images/main/book.png" alt="책 세 권" loading="lazy" width="505" height="307">
       </div>
     </section>
   </main>
-  <footer>COPYRIGHT © <span id="copyright-year">2026</span> ALL RIGHTS RESERVED.</footer>
+  <footer class="site-footer">
+    <span class="footer-star" aria-hidden="true">✦</span>
+    <span class="footer-rule" aria-hidden="true"></span>
+    <span class="footer-copy">COPYRIGHT © <span id="copyright-year">2026</span> ALL RIGHTS RESERVED.</span>
+    <span class="footer-rule" aria-hidden="true"></span>
+    <span class="footer-star" aria-hidden="true">✦</span>
+  </footer>
 
   <dialog id="work-dialog" aria-labelledby="dialog-title">
     <div class="dialog-toolbar">
@@ -106,6 +128,10 @@
     </div>
     <div id="dialog-body"></div>
   </dialog>
+  <canvas class="cursor-trail" aria-hidden="true"></canvas>
+  <div class="custom-cursor" aria-hidden="true">
+    <img src="assets/images/main/mouse_cursor.png" alt="">
+  </div>
 </body>
 
 </html>
