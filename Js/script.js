@@ -3,6 +3,8 @@ const $ = (selector) => document.querySelector(selector);
 const dialog = $("#work-dialog");
 const dialogBody = $("#dialog-body");
 let lastTrigger = null;
+let customCursor;
+let cursorTrailCanvas;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -21,19 +23,20 @@ function showDialog(title, trigger) {
   lastTrigger = trigger;
   $("#dialog-title").textContent = title;
   dialog.showModal();
+  if (cursorTrailCanvas) dialog.append(cursorTrailCanvas);
+  if (customCursor) dialog.append(customCursor);
   document.body.classList.add("modal-open");
   dialog.scrollTop = 0;
 }
 function safeLink(value) {
   try {
     const parsed = new URL(value, document.baseURI);
-    if (parsed.protocol === "file:" && /^page-on-site\/[a-zA-Z0-9/_-]+\.html$/.test(value)) return parsed.href;
     return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : null;
   } catch { return null; }
 }
 function openWork(work, trigger, isReel = false) {
   dialogBody.replaceChildren();
-  if (isReel && work.video) {
+  if (work.video) {
     const video = element("video");
     video.controls = true;
     video.playsInline = true;
@@ -41,10 +44,71 @@ function openWork(work, trigger, isReel = false) {
     video.src = work.video;
     video.poster = work.image;
     video.append(element("p", "", "동영상을 재생할 수 없습니다."));
-    dialogBody.append(video);
+    const frame = element("div", "reel-popup-frame");
+    if (work.popupSize === "portrait") frame.classList.add("is-portrait");
+    if (work.popupSize === "landscape") frame.classList.add("is-landscape");
+    if (work.edgeToEdge) frame.classList.add("is-edge-to-edge");
+    frame.append(video);
+    dialogBody.append(frame);
   } else {
     const images = work.images?.length ? work.images : [work.image].filter(Boolean);
-    images.forEach((src, i) => dialogBody.append(picture(src, `${work.title} ${i + 1}`, false)));
+    if (work.carousel && images.length > 1) {
+      const shell = element("div", "popup-carousel-shell");
+      const carousel = element("div", "popup-carousel");
+      carousel.tabIndex = 0;
+      carousel.setAttribute("role", "region");
+      carousel.setAttribute("aria-label", `${work.title} 카드뉴스. 좌우로 넘겨 볼 수 있습니다.`);
+      const track = element("div", "popup-carousel-track");
+      images.forEach((src, i) => {
+        const slide = element("div", "popup-carousel-slide");
+        slide.append(picture(src, `${work.title} ${i + 1}`, false));
+        track.append(slide);
+      });
+      carousel.append(track);
+      const previous = element("button", "popup-carousel-button previous", "‹");
+      previous.type = "button";
+      previous.setAttribute("aria-label", "이전 카드 뉴스");
+      const next = element("button", "popup-carousel-button next", "›");
+      next.type = "button";
+      next.setAttribute("aria-label", "다음 카드 뉴스");
+      let slideIndex = 0;
+      const showSlide = (nextIndex) => {
+        slideIndex = Math.max(0, Math.min(images.length - 1, nextIndex));
+        carousel.scrollTo({ left: slideIndex * carousel.clientWidth, behavior: "smooth" });
+      };
+      previous.addEventListener("click", () => showSlide(slideIndex - 1));
+      next.addEventListener("click", () => showSlide(slideIndex + 1));
+      const controls = element("div", "popup-carousel-controls");
+      controls.append(previous, next);
+      shell.append(carousel, controls);
+      let drag = null;
+      carousel.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        drag = { x: event.clientX, scrollLeft: carousel.scrollLeft, moved: false };
+        carousel.setPointerCapture(event.pointerId);
+        carousel.classList.add("is-dragging");
+      });
+      carousel.addEventListener("pointermove", (event) => {
+        if (!drag) return;
+        const dx = event.clientX - drag.x;
+        if (Math.abs(dx) > 4) drag.moved = true;
+        if (drag.moved) {
+          event.preventDefault();
+          carousel.scrollLeft = drag.scrollLeft - dx;
+        }
+      });
+      const stopDrag = () => { drag = null; carousel.classList.remove("is-dragging"); };
+      carousel.addEventListener("pointerup", stopDrag);
+      carousel.addEventListener("pointercancel", stopDrag);
+      carousel.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") showSlide(slideIndex + 1);
+        if (event.key === "ArrowLeft") showSlide(slideIndex - 1);
+      });
+      carousel.addEventListener("scroll", () => {
+        if (carousel.clientWidth) slideIndex = Math.round(carousel.scrollLeft / carousel.clientWidth);
+      }, { passive: true });
+      dialogBody.append(shell);
+    } else images.forEach((src, i) => dialogBody.append(picture(src, `${work.title} ${i + 1}`, false)));
     if (isReel) dialogBody.append(element("p", "contact-note", "영상이 아직 등록되지 않았습니다."));
   }
   dialogBody.append(element("p", "", work.description));
@@ -85,6 +149,7 @@ function renderWorks(selector, works, type) {
         const viewport = element("span", "project-image-viewport");
         if (work.coverVideo) {
           const cover = element("video", "project-cover-video");
+          if (work.coverFit === "contain") cover.classList.add("is-contained");
           cover.muted = true;
           cover.defaultMuted = true;
           cover.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,6 +187,21 @@ function renderWorks(selector, works, type) {
       const box = element("span", "visual-image-box");
       if (work.image) box.append(picture(work.image, work.title));
       button.append(box);
+    } else if (type === "reel") {
+      if (work.image) button.append(picture(work.image, work.title));
+      if (work.video) {
+        const preview = element("video", "reel-card-video");
+        preview.src = work.video;
+        preview.poster = work.image || "";
+        preview.muted = true;
+        preview.defaultMuted = true;
+        preview.loop = true;
+        preview.playsInline = true;
+        preview.preload = "none";
+        preview.tabIndex = -1;
+        preview.setAttribute("aria-hidden", "true");
+        button.append(preview);
+      }
     } else if (work.image) button.append(picture(work.image, work.title));
     if (type === "project") button.append(element("h3", "", work.title));
     if (type === "reel") {
@@ -151,7 +231,7 @@ renderWorks("#reel-list", portfolioContent.reels, "reel");
 // 자동 스크롤 속도: 초당 이동할 px 값입니다.
 const autoScrollSettings = [
   { selector: "#visual-list", works: portfolioContent.visual, speed: 22, draggable: true },
-  { selector: "#reel-list", works: portfolioContent.reels, speed: 24 },
+  { selector: "#reel-list", works: portfolioContent.reels, speed: 24, draggable: true },
 ];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const scrollingRails = [];
@@ -281,10 +361,97 @@ function setupAutoScroll({ selector, works, speed, draggable = false }) {
 }
 
 autoScrollSettings.forEach(setupAutoScroll);
+const reelRail = $("#reel-list");
+reelRail.addEventListener("pointerover", (event) => {
+  if (event.pointerType !== "mouse") return;
+  const card = event.target.closest(".reel-card");
+  if (!card || card.contains(event.relatedTarget)) return;
+  const video = card.querySelector(".reel-card-video");
+  if (!video) return;
+  card.classList.add("is-playing");
+  video.play().catch(() => card.classList.remove("is-playing"));
+});
+reelRail.addEventListener("pointerout", (event) => {
+  if (event.pointerType !== "mouse") return;
+  const card = event.target.closest(".reel-card");
+  if (!card || card.contains(event.relatedTarget)) return;
+  const video = card.querySelector(".reel-card-video");
+  if (!video) return;
+  video.pause();
+  try { video.currentTime = 0; } catch {}
+  card.classList.remove("is-playing");
+});
 document.querySelectorAll(".branding .rail-wrap").forEach((viewport, index) => {
   viewport.tabIndex = 0;
   viewport.setAttribute("role", "region");
   viewport.setAttribute("aria-label", `브랜딩 ${index + 1} 작업물 가로 스크롤`);
+
+  // Anchor the scrollbar to the branding section so it sits at the color boundary.
+  const section = viewport.closest(".branding");
+
+  const scrollbar = document.createElement("div");
+  scrollbar.className = "branding-scrollbar";
+  scrollbar.style.setProperty("--rail-track-color", index === 0 ? "#d3e7cb" : "#e3c9f5");
+  scrollbar.style.setProperty("--rail-thumb-color", index === 0 ? "#a9cc9d" : "#c39ce5");
+  scrollbar.style.setProperty("--rail-thumb-hover-color", index === 0 ? "#8eb77f" : "#ad7cdb");
+  scrollbar.setAttribute("role", "scrollbar");
+  scrollbar.setAttribute("aria-label", `브랜딩 ${index + 1} 작업물 가로 스크롤바`);
+  scrollbar.setAttribute("aria-controls", viewport.firstElementChild?.id || "");
+  scrollbar.setAttribute("aria-orientation", "horizontal");
+  const thumb = document.createElement("div");
+  thumb.className = "branding-scrollbar-thumb";
+  scrollbar.append(thumb);
+  section.append(scrollbar);
+
+  const updateScrollbar = () => {
+    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+    const width = scrollbar.clientWidth;
+    if (maxScroll <= 0 || width <= 0) {
+      scrollbar.hidden = true;
+      return;
+    }
+    scrollbar.hidden = false;
+    // Keep the thumb visibly movable even when only a small amount overflows.
+    const thumbWidth = Math.max(48, Math.min(width * 0.72, width * viewport.clientWidth / viewport.scrollWidth));
+    const travel = width - thumbWidth;
+    const position = travel * viewport.scrollLeft / maxScroll;
+    thumb.style.width = `${thumbWidth}px`;
+    thumb.style.left = `${position}px`;
+    scrollbar.setAttribute("aria-valuemin", "0");
+    scrollbar.setAttribute("aria-valuemax", String(Math.round(maxScroll)));
+    scrollbar.setAttribute("aria-valuenow", String(Math.round(viewport.scrollLeft)));
+  };
+  viewport.addEventListener("scroll", updateScrollbar, { passive: true });
+  const resizeObserver = new ResizeObserver(updateScrollbar);
+  resizeObserver.observe(viewport);
+  if (viewport.firstElementChild) resizeObserver.observe(viewport.firstElementChild);
+  requestAnimationFrame(updateScrollbar);
+
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  thumb.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    event.preventDefault();
+    dragStartX = event.clientX;
+    dragStartScroll = viewport.scrollLeft;
+    thumb.classList.add("is-dragging");
+    thumb.setPointerCapture(event.pointerId);
+  });
+  thumb.addEventListener("pointermove", (event) => {
+    if (!thumb.hasPointerCapture(event.pointerId)) return;
+    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+    const travel = scrollbar.clientWidth - thumb.offsetWidth;
+    if (travel > 0) {
+      viewport.scrollLeft = dragStartScroll + (event.clientX - dragStartX) * maxScroll / travel;
+      thumb.style.left = `${Math.max(0, Math.min(travel, (dragStartScroll + (event.clientX - dragStartX) * maxScroll / travel) / maxScroll * travel))}px`;
+    }
+  });
+  const finishThumbDrag = (event) => {
+    if (thumb.hasPointerCapture(event.pointerId)) thumb.releasePointerCapture(event.pointerId);
+    thumb.classList.remove("is-dragging");
+  };
+  thumb.addEventListener("pointerup", finishThumbDrag);
+  thumb.addEventListener("pointercancel", finishThumbDrag);
 });
 let previousScrollTime;
 function animateRails(now) {
@@ -299,27 +466,141 @@ function animateRails(now) {
 }
 requestAnimationFrame(animateRails);
 
+// Custom pencil cursor with a warm hover state for interactive elements.
+customCursor = $(".custom-cursor");
+const customCursorImage = customCursor?.querySelector("img");
+if (customCursor && customCursorImage && matchMedia("(pointer: fine)").matches) {
+  const baseCursor = "assets/images/main/mouse_cursor.png";
+  const hoverCursor = "assets/images/main/mouse_hover_cursor.png";
+  cursorTrailCanvas = $(".cursor-trail");
+  const trailContext = cursorTrailCanvas?.getContext("2d");
+  const trailDots = [];
+  const trailColors = ["#B9D8FF", "#FFE08A"];
+  const trailLifetime = 520;
+  let lastTrailPoint = null;
+  let trailAnimation = 0;
+  let trailColorIndex = 0;
+  const resizeTrailCanvas = () => {
+    if (!cursorTrailCanvas || !trailContext) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    cursorTrailCanvas.width = Math.round(window.innerWidth * ratio);
+    cursorTrailCanvas.height = Math.round(window.innerHeight * ratio);
+    trailContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+  const paintTrail = (now) => {
+    if (!cursorTrailCanvas || !trailContext) return;
+    trailContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (let i = trailDots.length - 1; i >= 0; i--) {
+      const dot = trailDots[i];
+      const age = (now - dot.born) / trailLifetime;
+      if (age >= 1) {
+        trailDots.splice(i, 1);
+        continue;
+      }
+      trailContext.globalAlpha = .52 * (1 - age);
+      trailContext.fillStyle = dot.color;
+      trailContext.beginPath();
+      trailContext.arc(dot.x, dot.y, dot.radius * (1 - age * .45), 0, Math.PI * 2);
+      trailContext.fill();
+    }
+    trailContext.globalAlpha = 1;
+    if (trailDots.length) trailAnimation = requestAnimationFrame(paintTrail);
+    else trailAnimation = 0;
+  };
+  const canShowTrail = cursorTrailCanvas && trailContext && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canShowTrail) {
+    resizeTrailCanvas();
+    window.addEventListener("resize", resizeTrailCanvas, { passive: true });
+  }
+  const interactiveSelector = "a, button, [role='button'], input, select, textarea, summary, label, .branding-scrollbar";
+  document.body.classList.add("has-custom-cursor");
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    customCursor.style.left = `${event.clientX}px`;
+    customCursor.style.top = `${event.clientY}px`;
+    customCursor.classList.add("is-visible");
+    const target = event.target instanceof Element ? event.target : null;
+    const interactive = target?.closest(interactiveSelector);
+    customCursorImage.src = interactive ? hoverCursor : baseCursor;
+    customCursor.classList.toggle("is-hover", Boolean(interactive));
+    customCursor.classList.toggle("is-text", Boolean(target?.closest("input, textarea, [contenteditable='true']")));
+    if (canShowTrail) {
+      const point = { x: event.clientX, y: event.clientY };
+      if (lastTrailPoint) {
+        let dx = point.x - lastTrailPoint.x;
+        let dy = point.y - lastTrailPoint.y;
+        let distance = Math.hypot(dx, dy);
+        const spacing = 12;
+        if (distance > 120) {
+          lastTrailPoint = point;
+        } else {
+          let created = 0;
+          while (distance >= spacing && created < 10) {
+            const ratio = spacing / distance;
+            lastTrailPoint = { x: lastTrailPoint.x + dx * ratio, y: lastTrailPoint.y + dy * ratio };
+            trailDots.push({
+              x: lastTrailPoint.x,
+              y: lastTrailPoint.y,
+              radius: 1.5 + (trailColorIndex % 3) * .35,
+              color: trailColors[trailColorIndex++ % trailColors.length],
+              born: performance.now(),
+            });
+            created++;
+            dx = point.x - lastTrailPoint.x;
+            dy = point.y - lastTrailPoint.y;
+            distance = Math.hypot(dx, dy);
+          }
+        }
+        if (trailDots.length > 90) trailDots.splice(0, trailDots.length - 90);
+      } else {
+        lastTrailPoint = point;
+      }
+      if (!trailAnimation && trailDots.length) trailAnimation = requestAnimationFrame(paintTrail);
+    }
+  });
+  document.addEventListener("pointerleave", () => {
+    customCursor.classList.remove("is-visible");
+    lastTrailPoint = null;
+  });
+  document.addEventListener("pointerdown", () => customCursor.classList.add("is-pressed"));
+  document.addEventListener("pointerup", () => customCursor.classList.remove("is-pressed"));
+}
+
 // 반복 카드의 영상도 화면에 보일 때만 재생합니다.
 const coverVisibility = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    if (entry.isIntersecting && !reducedMotion.matches) entry.target.play().catch(() => {});
+    if (entry.isIntersecting && !reducedMotion.matches && !document.hidden) entry.target.play().catch(() => {});
     else entry.target.pause();
   }
 });
-document.querySelectorAll(".project-cover-video").forEach(video => coverVisibility.observe(video));
+const projectCoverVideos = [...document.querySelectorAll(".project-cover-video")];
+projectCoverVideos.forEach(video => coverVisibility.observe(video));
 
 const menuButton = $(".menu-toggle");
+const header = $(".site-header");
+const navigation = $("#navigation");
 function closeMenu() {
-  $("#navigation").classList.remove("is-open");
+  navigation.classList.remove("is-open");
+  header.classList.remove("contact-menu-mode");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "메뉴 열기");
 }
 menuButton.addEventListener("click", () => {
-  const open = $("#navigation").classList.toggle("is-open");
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  if (!navigation.classList.contains("is-open") && !header.classList.contains("contact-menu-mode")) {
+    navigation.classList.add("is-open");
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "메뉴 닫기");
+  } else if (navigation.classList.contains("is-open")) {
+    navigation.classList.remove("is-open");
+    header.classList.add("contact-menu-mode");
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "메뉴 닫기");
+  } else {
+    closeMenu();
+  }
 });
 document.querySelectorAll("#navigation a").forEach((link) => link.addEventListener("click", closeMenu));
+$(".header-contact").addEventListener("click", closeMenu);
 // 섹션으로 이동하되 주소에는 index.html만 유지합니다.
 function clearSectionHash() {
   if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
@@ -355,6 +636,8 @@ dialog.addEventListener("click", (event) => {
 dialog.addEventListener("close", () => {
   dialogBody.querySelector("video")?.pause();
   dialogBody.replaceChildren();
+  if (cursorTrailCanvas) document.body.append(cursorTrailCanvas);
+  if (customCursor) document.body.append(customCursor);
   document.body.classList.remove("modal-open");
   lastTrigger?.focus({ preventScroll: true });
 });
@@ -370,17 +653,79 @@ $("#contact-open").addEventListener("click", (event) => {
 });
 $("#copyright-year").textContent = new Date().getFullYear();
 
-const header = $(".site-header");
-const hero = $(".hero");
+const firstContentSection = $("#about");
 function updateHeaderText() {
-  header.classList.toggle("on-content", hero.getBoundingClientRect().bottom <= header.offsetHeight);
+  const contentStart = firstContentSection.getBoundingClientRect().top + window.scrollY;
+  header.classList.toggle("on-content", window.scrollY >= contentStart - 1);
 }
 window.addEventListener("scroll", updateHeaderText, { passive: true });
 window.addEventListener("resize", updateHeaderText);
 updateHeaderText();
 
 const heroVideo = $(".hero-video");
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (reducedMotion.matches) {
   heroVideo.autoplay = false;
   heroVideo.pause();
+}
+
+// 탭 복귀나 브라우저 뒤로 가기(BFCache 복원) 후 자동 재생이 멈춘 영상을 다시 시작합니다.
+function isVideoVisible(video) {
+  const rect = video.getBoundingClientRect();
+  if (rect.bottom <= 0 || rect.top >= window.innerHeight || rect.right <= 0 || rect.left >= window.innerWidth) return false;
+
+  // 가로 레일에서 화면 밖에 있는 카드는 재생하지 않습니다.
+  const rail = video.closest(".rail-wrap");
+  if (rail) {
+    const railRect = rail.getBoundingClientRect();
+    if (rect.right <= railRect.left || rect.left >= railRect.right) return false;
+  }
+  return true;
+}
+
+function resumeVisibleVideos() {
+  if (document.hidden || reducedMotion.matches) return;
+  if (heroVideo && isVideoVisible(heroVideo) && heroVideo.paused) heroVideo.play().catch(() => {});
+  projectCoverVideos.forEach(video => {
+    if (isVideoVisible(video) && video.paused) video.play().catch(() => {});
+  });
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) requestAnimationFrame(resumeVisibleVideos);
+});
+window.addEventListener("pageshow", () => requestAnimationFrame(resumeVisibleVideos));
+window.addEventListener("focus", () => requestAnimationFrame(resumeVisibleVideos));
+
+// Contact animation: play the character wave first, then the cat tail loop.
+const contactAnimation = [$(".contact-character"), $(".contact-cat")].filter(Boolean);
+if (contactAnimation.length === 2 && "IntersectionObserver" in window) {
+  let contactTimer = 0;
+  let contactVisible = false;
+  let contactStep = 0;
+
+  const showContactStill = () => {
+    window.clearTimeout(contactTimer);
+    contactAnimation.forEach((image) => {
+      image.src = image.dataset.still;
+    });
+  };
+
+  const playContactStep = () => {
+    if (!contactVisible) return;
+    showContactStill();
+    const active = contactAnimation[contactStep];
+    active.src = active.dataset.gif;
+    contactTimer = window.setTimeout(() => {
+      active.src = active.dataset.still;
+      contactStep = (contactStep + 1) % contactAnimation.length;
+      playContactStep();
+    }, Number(active.dataset.duration) || 2200);
+  };
+
+  const contactObserver = new IntersectionObserver(([entry]) => {
+    contactVisible = entry.isIntersecting;
+    if (contactVisible) playContactStep();
+    else showContactStill();
+  }, { threshold: .15 });
+  contactObserver.observe($(".contact"));
 }
