@@ -394,7 +394,11 @@ a:focus-visible {
 }
 
 /* Branded DOM scrollbar sits at the lower edge of each branding section. */
-.branding .rail-wrap { scrollbar-width: none; }
+.branding .rail-wrap {
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+}
 .branding .rail-wrap::-webkit-scrollbar { display: none; }
 .branding-scrollbar {
     position: absolute;
@@ -441,6 +445,7 @@ a:focus-visible {
     padding: 0;
     background: none;
     text-align: center;
+    scroll-snap-align: start;
 }
 
 .project-image-box {
