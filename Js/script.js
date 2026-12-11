@@ -39,8 +39,9 @@ function openWork(work, trigger, isReel = false) {
   if (work.video) {
     const video = element("video");
     video.controls = true;
-    video.muted = true;
-    video.defaultMuted = true;
+    const vlogHasAudio = work.title === "출근길 브이로그";
+    video.muted = !vlogHasAudio;
+    video.defaultMuted = !vlogHasAudio;
     video.playsInline = true;
     video.preload = "metadata";
     video.src = work.video;
