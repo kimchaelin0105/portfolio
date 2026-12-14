@@ -3462,3 +3462,18 @@ body {
         width: 4.2em;
     }
 }
+
+    /* 모바일 햄버거 메뉴 클릭 영역 겹침 방지 */
+@media (max-width: 768px) {
+
+    .site-header .menu-toggle {
+        position: relative;
+        z-index: 1010;
+    }
+
+    .site-header nav.is-open {
+        top: var(--header);
+        z-index: 1001;
+    }
+
+}
