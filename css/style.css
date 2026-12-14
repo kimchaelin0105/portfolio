@@ -1077,7 +1077,7 @@ body.modal-open {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     :root {
         --gutter: 24px;
         --header: 64px
@@ -1349,7 +1349,7 @@ body.modal-open {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .hero { aspect-ratio: auto; }
     .contact-art {
         position: relative;
@@ -1367,7 +1367,7 @@ body.modal-open {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .reel-item { flex-basis: min(364px, calc(100vw - 40px)); width: min(364px, calc(100vw - 40px)); }
 }
 
@@ -1378,7 +1378,7 @@ body.modal-open {
     padding-left: var(--gutter);
 }
 .about h2 { line-height: 1.5; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .about-inner { grid-template-columns: 1fr; gap: 44px; }
 }
 
@@ -1433,7 +1433,7 @@ body.modal-open {
 .footer-copy { white-space: nowrap; }
 .footer-rule { flex: 1 1 180px; max-width: 360px; height: 1px; background: rgba(255,255,255,.85); }
 .footer-star { flex: 0 0 auto; color: #fff; font: 36px/1 Georgia, serif; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .site-footer { min-height: 88px; gap: 12px; padding: 16px 14px; font-size: 10px; }
     .footer-rule { flex-basis: 12px; }
     .footer-star { font-size: 22px; }
@@ -1449,12 +1449,12 @@ body.modal-open {
 .site-header.on-content nav a:hover,
 .site-header.on-content nav a:focus-visible { color: #7189b5; }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .about-copy, .skills { min-height: 0; }
     .skills { justify-self: center; text-align: left; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .branding {
         --brand-card-width: min(421px, calc(100vw - 48px));
         --brand-card-gap: 32px;
@@ -1467,7 +1467,7 @@ body.modal-open {
     .brand-butterfly { left: auto; right: 86px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .visual-card {
         flex-basis: min(332px, calc(100vw - 48px));
         width: min(332px, calc(100vw - 48px));
@@ -1958,7 +1958,7 @@ footer {
     .contact-ground-shadow.book-shadow { right: calc(-33% + 10px); bottom: 15px; width: min(140px, 28%); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .artwork::before { top: 2%; left: -14px; width: 145px; height: 145px; background-size: 22px 22px; }
     .artwork::after { top: 34%; right: -12px; width: min(260px, 62vw); height: 300px; background-size: 24px 24px; }
     .artwork h2::after { top: -.52em; right: -1.15em; font-size: .82em; }
@@ -2289,7 +2289,7 @@ dialog:has(.reel-popup-frame) { width: min(560px, 94vw); }
     transform: scale(1.035);
 }
 #dialog-body > p:empty { display: none; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .reel-item { flex-basis: min(364px, calc(100vw - 40px)); width: min(364px, calc(100vw - 40px)); }
     .reel-popup-frame { width: min(420px, 86vw); height: min(72dvh, 746px); }
 }
@@ -2302,7 +2302,7 @@ dialog:has(.reel-popup-frame) { width: min(560px, 94vw); }
     .contact-art .contact-books { right: -33%; bottom: 20px; width: min(165px, 30%); }
     .contact-ground-shadow.book-shadow { right: calc(-33% + 10px); bottom: 15px; width: min(140px, 28%); }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .artwork::before { top: 2%; left: -14px; width: 145px; height: 145px; background-size: 22px 22px; }
     .artwork::after { top: 34%; right: -12px; width: min(260px, 62vw); height: 300px; background-size: 24px 24px; }
     .artwork h2::after { top: -.52em; right: -1.15em; font-size: .82em; }
@@ -2328,7 +2328,7 @@ dialog:has(.reel-popup-frame) { width: min(560px, 94vw); }
 
 /* Keep the portrait card width after all responsive overrides. */
 .reels h2 { margin-bottom: 245px; transform: translateY(76px); }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .reel-item { flex-basis: min(364px, calc(100vw - 40px)); width: min(364px, calc(100vw - 40px)); }
 }
 
@@ -2404,7 +2404,7 @@ dialog:has(.reel-popup-frame) { width: min(560px, 94vw); }
 .footer-rule { display: none; }
 .footer-star:first-child { justify-self: start; }
 .footer-star:last-child { justify-self: end; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .site-footer { grid-template-columns: 28px minmax(0,1fr) 28px; }
     .footer-copy { white-space: normal; text-align: center; }
 }
@@ -2608,7 +2608,7 @@ dialog:has(.reel-popup-frame) { width: min(760px, 94vw); }
     background: transparent;
     transform: none;
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     dialog:has(.reel-popup-frame) { width: min(94vw, 620px); }
     .reel-popup-frame video { max-width: 100%; max-height: 68dvh; }
 }
@@ -2636,7 +2636,7 @@ dialog:has(.reel-popup-frame) {
     transform: none;
     background: transparent;
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     dialog:has(.reel-popup-frame) { width: 94vw; border-radius: 0; }
     .reel-popup-frame {
         width: min(86vw, calc(68dvh * 9 / 16));
@@ -2666,7 +2666,7 @@ dialog:has(.reel-popup-frame) { width: min(480px, 96vw); }
 .popup-carousel-slide { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; height: 100%; scroll-snap-align: center; }
 .popup-carousel-slide img { display: block; width: auto; height: 100%; max-width: min(84vw, 860px); object-fit: contain; pointer-events: none; }
 #dialog-body:has(.popup-carousel) { padding: 14px 18px 20px; overflow: hidden; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     dialog:has(.reel-popup-frame) { width: 96vw; }
     #dialog-body:has(.reel-popup-frame) { padding: 8px; }
     .reel-popup-frame { width: min(92vw, calc(76dvh * 9 / 16)); max-height: 76dvh; }
@@ -2723,7 +2723,7 @@ dialog::backdrop { background: rgba(18, 35, 70, .74); }
 #reel-list .reel-card > video { width: 100%; height: 100%; object-fit: cover; }
 .reel-popup-frame { width: min(420px, calc(76dvh * 9 / 16)); aspect-ratio: 9 / 16 !important; border-radius: 0; }
 .reel-popup-frame video { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     #reel-list .reel-item { flex-basis: min(364px, calc(100vw - 40px)); width: min(364px, calc(100vw - 40px)); }
     .reel-popup-frame { width: min(92vw, calc(76dvh * 9 / 16)); }
     .popup-carousel-button { width: 42px; height: 42px; font-size: 32px; }
@@ -2784,7 +2784,7 @@ dialog::backdrop { background: rgba(18, 35, 70, .74); }
     aspect-ratio: 9 / 16;
     object-fit: cover;
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .popup-carousel { height: min(68dvh, 660px); }
     .popup-carousel-button { width: 46px; height: 38px; }
     .reel-popup-frame.is-portrait { width: min(92vw, calc(76dvh * 9 / 16)); }
@@ -2820,7 +2820,7 @@ dialog::backdrop { background: rgba(18, 35, 70, .74); }
     max-height: none;
     object-fit: cover;
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .reel-popup-frame.is-portrait {
         width: min(92vw, calc(76dvh * 9 / 16));
         height: min(746px, 76dvh, calc(92vw * 16 / 9));
@@ -2869,20 +2869,20 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
     object-fit: contain;
     background: transparent;
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .popup-carousel { height: min(68dvh, 660px); }
     dialog:has(.reel-popup-frame.is-landscape) { width: 96vw; }
     .reel-popup-frame.is-landscape { width: min(92vw, calc(68dvh * 16 / 9)); max-height: 68dvh; }
 }
 
 .contact-art .contact-thanks { top: -108px; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .contact-art .contact-thanks { top: -34px; }
 }
 
 /* Place the thank-you lettering in the lower area marked in the reference. */
 .contact-art .contact-thanks { top: -28px; }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .contact-art .contact-thanks { top: 46px; }
 }
 
@@ -2920,7 +2920,7 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
         transform: none;
     }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .contact-ground-shadow.character-shadow { left: 6%; bottom: 0; width: 48%; height: 8px; }
     .contact-ground-shadow.cat-shadow { right: 29%; bottom: 0; width: 31%; height: 8px; }
     .contact-ground-shadow.book-shadow { right: -4%; bottom: -3px; width: 30%; height: 7px; }
@@ -2954,7 +2954,7 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
 @media (max-width: 1199px) {
     .contact-ground-shadow.book-shadow { bottom: 18px; width: min(115px, 21%); }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .contact-ground-shadow.character-shadow { bottom: 2px; width: 48%; height: 10px; }
     .contact-ground-shadow.cat-shadow { bottom: 2px; width: 31%; height: 10px; }
     .contact-ground-shadow.book-shadow { bottom: -9px; width: 30%; height: 9px; }
@@ -3000,7 +3000,7 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
         transform: none;
     }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .contact-ground-shadow.character-shadow { left: 3%; bottom: 1px; width: 55%; height: 18px; }
     .contact-ground-shadow.cat-shadow { right: 28%; bottom: 1px; width: 35%; height: 15px; }
     .contact-ground-shadow.book-shadow {
@@ -3222,7 +3222,7 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
         width: min(100%, 340px);
     }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .about-inner {
         display: flex;
         flex-direction: column;
@@ -3240,7 +3240,7 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
 }
 
 /* Keep the polaroid in its own left column on tablet and desktop layouts. */
-@media (min-width: 769px) and (max-width: 2000px) { {
+@media (min-width: 769px) and (max-width: 2000px) {
     .about-inner {
         display: grid !important;
         height: auto !important;
@@ -3324,14 +3324,14 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
         width: min(230px, 58%);
     }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .contact-copy .contact-eyebrow::after {
         width: min(175px, 54%);
     }
 }
 
 /* Mobile: transparent header row; reveal CONTACT separately below the opened menu. */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .site-header {
         --mobile-header-glass: rgba(255, 255, 255, .35);
         --mobile-panel-glass: rgba(255, 255, 255, .35);
