@@ -3456,8 +3456,9 @@ body {
         display: inline-block;
     }
 
+    /* 노트북 CONTACT 노란 형광펜 길이 조정 */
+@media (min-width: 1200px) and (max-width: 1600px) {
     .contact-copy .contact-eyebrow::after {
-        width: 95%; /* 노란 줄 길이 조절 */
-        height: 0.42em;
+        width: 4.2em;
     }
 }
