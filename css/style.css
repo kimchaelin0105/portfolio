@@ -3450,3 +3450,14 @@ body {
 
 }
 
+@media (max-width: 1200px) {
+    .contact-copy .contact-eyebrow {
+        width: fit-content;
+        display: inline-block;
+    }
+
+    .contact-copy .contact-eyebrow::after {
+        width: 95%; /* 노란 줄 길이 조절 */
+        height: 0.42em;
+    }
+}
