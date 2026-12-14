@@ -3425,4 +3425,28 @@ body {
     margin-bottom: 0;
 }
 
+/* 노트북 화면 CONTACT 캐릭터 간격 조정 */
+@media (min-width: 1200px) and (max-width: 1600px) {
+
+    .contact-art .contact-character {
+        left: 5%;
+        width: min(429px, 65%);
+    }
+
+    .contact-art .contact-cat {
+        right: 0;
+        width: min(260px, 38%);
+    }
+
+    .contact-ground-shadow.character-shadow {
+        left: 8%;
+        width: 50%;
+    }
+
+    .contact-ground-shadow.cat-shadow {
+        right: 2%;
+        width: 32%;
+    }
+
+}
 
