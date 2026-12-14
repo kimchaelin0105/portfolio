@@ -134,7 +134,7 @@ const portfolioContent = {
   reels: [
     { title: "page on", image: "assets/images/main/page_on_coverr.jpg", video: "assets/videos/page_on_cafe.mp4", popupSize: "landscape", description: "" },
     { title: "출근길 브이로그", image: "assets/images/main/vlog_Cover.jpg", video: "assets/videos/vlog.mp4", popupSize: "large", description: "" },
-    { title: "미니어처", image: "assets/images/main/Miniature_Cover.jpg", video: "assets/videos/Miniature.mp4", popupSize: "large", description: "" },
+    { title: "미니어처", image: "assets/images/main/Miniature_Cover.jpg", video: "assets/videos/Miniature.mp4?v=20261214", popupSize: "large", description: ""},
     { title: "아인슈페너", image: "assets/images/main/Einspanner.jpg", video: "assets/videos/Einspanner.mp4", popupSize: "large", description: "" },
     { title: "핸드크림", image: "assets/images/main/handcream_cover.jpg", video: "assets/videos/handcream.mp4", popupSize: "large", description: "" },
     { title: "원픽 장소", image: "assets/images/main/space_cover.jpg", video: "assets/videos/space.mp4", popupSize: "large",
