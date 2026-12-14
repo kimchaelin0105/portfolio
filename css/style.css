@@ -973,7 +973,7 @@ body.modal-open {
 }
 
 /* 1920px 화면 기준: 메인 1000px / 각 콘텐츠 900px / 푸터 112px */
-@media (min-width: 601px) {
+@media (min-width: 769px) {
     .about, .branding, .artwork, .contact {
         min-height: 900px;
     }
@@ -3240,7 +3240,7 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
 }
 
 /* Keep the polaroid in its own left column on tablet and desktop layouts. */
-@media (min-width: 601px) and (max-width: 2000px) {
+@media (min-width: 769px) and (max-width: 2000px) { {
     .about-inner {
         display: grid !important;
         height: auto !important;
