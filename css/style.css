@@ -3413,6 +3413,16 @@ dialog:has(.reel-popup-frame.is-landscape) { width: min(1000px, 94vw); border-ra
     }
 }
 
+/* 페이지 하단 오버스크롤 방지 */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-y: none;
+}
 
+.site-footer {
+    margin-bottom: 0;
+}
 
 
