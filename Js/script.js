@@ -714,3 +714,29 @@ if (contactAnimation.length === 2 && "IntersectionObserver" in window) {
   }, { threshold: .15 });
   contactObserver.observe($(".contact"));
 }
+
+// 모바일 영상 자동 재생 보완
+if (matchMedia("(pointer: coarse)").matches) {
+
+    // 최초 접속 시 영상 재생 시도
+    window.addEventListener("load", resumeVisibleVideos);
+
+    // 영상이 화면에 들어왔을 때 재생 시도
+    const mobileVideoObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+            resumeVisibleVideos();
+        }
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(
+        ".hero-video, .project-cover-video"
+    ).forEach(video => {
+        mobileVideoObserver.observe(video);
+    });
+
+    // 사용자 터치 이후 재생 복구
+    document.addEventListener("touchend", resumeVisibleVideos, {
+        passive: true
+    });
+
+}
