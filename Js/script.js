@@ -153,12 +153,12 @@ function renderWorks(selector, works, type) {
         if (work.coverVideo) {
           const cover = element("video", "project-cover-video");
           if (work.coverFit === "contain") cover.classList.add("is-contained");
-          cover.muted = true;
+cover.muted = true;
 cover.defaultMuted = true;
 cover.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 cover.loop = true;
 cover.playsInline = true;
-cover.controls = false;
+cover.preload = "metadata";
 cover.setAttribute("muted", "");
 cover.setAttribute("playsinline", "");
 cover.setAttribute("webkit-playsinline", "");
